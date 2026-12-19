@@ -116,14 +116,16 @@ async function ensureUI() {
     <div class="lg-blob b1"></div><div class="lg-blob b2"></div><div class="lg-blob b3"></div>
     <div class="lg-card">
       <div class="lg-logo">${esc(TITLE)}</div>
-      <h2>تسجيل الدخول</h2>
-      <p class="lg-sub">فوتي باسم المستخدم وكلمة السر تبعك</p>
+      <h2 class="lg-title">تسجيل الدخول</h2>
+      <p class="lg-sub">فوت باسمك وكلمة السر تبعك</p>
       <form class="lg-form" autocomplete="off" novalidate>
-        <label class="lg-field">${icon("user")}<input name="u" placeholder="اسم المستخدم" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"></label>
+        <label class="lg-field">${icon("user")}<input name="u" placeholder="الاسم (lara / nour / sara)" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"></label>
         <label class="lg-field">${icon("lock")}<input name="p" type="password" placeholder="كلمة السر" dir="ltr" autocomplete="off" maxlength="64"><button type="button" class="lg-eye" data-act="eye" title="إظهار كلمة السر">${icon("eye")}</button></label>
+        <label class="lg-field lg-confirm hidden">${icon("lock")}<input name="p2" type="password" placeholder="أعد كلمة السر" dir="ltr" autocomplete="off" maxlength="64"></label>
         <div class="lg-err" role="alert"></div>
-        <button class="lg-btn" type="submit"><span>دخول</span><i class="lg-spin"></i></button>
+        <button class="lg-btn" type="submit"><span class="lg-btn-t">دخول</span><i class="lg-spin"></i></button>
       </form>
+      <button class="lg-switch" type="button" data-act="mode"><span class="lg-switch-q">أول مرة؟</span> <b class="lg-switch-a">اعمل حساب</b></button>
     </div>
   </div>
 
@@ -174,6 +176,8 @@ async function ensureUI() {
     fatal: q(".fatal"), retry: q('[data-act="retry"]'),
     card: q(".lg-card"), form: q(".lg-form"), user: q('.lg-form [name="u"]'), pass: q('.lg-form [name="p"]'),
     err: q(".lg-err"), lgBtn: q(".lg-btn"), eye: q(".lg-eye"),
+    pass2: q('.lg-form [name="p2"]'), confirm: q(".lg-confirm"), lgTitle: q(".lg-title"), lgSub: q(".lg-sub"),
+    lgBtnT: q(".lg-btn-t"), switchQ: q(".lg-switch-q"), switchA: q(".lg-switch-a"),
     sub: q(".ch-sub"), faces: q(".ch-faces"), demo: q(".ch-demo"),
     body: q(".ch-body"), scroll: q(".ch-scroll"), list: q(".ch-list"), typing: q(".ch-typing"),
     older: q(".ch-older"), down: q(".ch-down"), badge: q(".ch-badge"), drop: q(".ch-drop"),
@@ -218,20 +222,35 @@ function avatar(id, size) {
 
 function buildLogin() {
   R.form.addEventListener("submit", doLogin);
-  [R.user, R.pass].forEach(i => i.addEventListener("input", () => { R.err.textContent = ""; R.card.classList.remove("bad"); }));
+  [R.user, R.pass, R.pass2].forEach(i => i.addEventListener("input", () => { R.err.textContent = ""; R.card.classList.remove("bad"); }));
 }
 
 function showLogin() {
   setView("login");
-  R.err.textContent = "";
+  setMode("login");
   R.pass.value = "";
   R.card.classList.remove("bad");
   if (!coarse) setTimeout(() => (R.user.value ? R.pass : R.user).focus(), 50);
 }
 
+// "login" or "signup" (first time: pick a name from the group and a password)
+function setMode(mode) {
+  S.mode = mode;
+  const up = mode === "signup";
+  R.confirm.classList.toggle("hidden", !up);
+  R.lgTitle.textContent = up ? "حساب جديد" : "تسجيل الدخول";
+  R.lgSub.textContent = up ? "اختار اسمك من الشلة وكلمة سر تحفظها" : "فوت باسمك وكلمة السر تبعك";
+  R.lgBtnT.textContent = up ? "اعمل الحساب" : "دخول";
+  R.switchQ.textContent = up ? "عندك حساب؟" : "أول مرة؟";
+  R.switchA.textContent = up ? "سجّل دخول" : "اعمل حساب";
+  R.err.textContent = "";
+  R.pass2.value = "";
+}
+
 function togglePassword() {
   const show = R.pass.type === "password";
   R.pass.type = show ? "text" : "password";
+  R.pass2.type = R.pass.type;
   R.eye.innerHTML = icon(show ? "eyeOff" : "eye");
   R.eye.title = show ? "إخفاء كلمة السر" : "إظهار كلمة السر";
 }
@@ -241,25 +260,38 @@ async function doLogin(e) {
   if (S.busy) return;
   const u = R.user.value.trim().toLowerCase();
   const p = R.pass.value;
+  const signup = S.mode === "signup";
   R.err.textContent = "";
-  if (!u || !p) {
-    R.err.textContent = !u ? "اكتبي اسم المستخدم" : "اكتبي كلمة السر";
-    (!u ? R.user : R.pass).focus();
-    return;
+  const fail = (msg, field) => {
+    R.err.textContent = msg;
+    R.card.classList.remove("bad"); void R.card.offsetWidth; R.card.classList.add("bad");
+    if (field) field.focus();
+  };
+  if (!u) return fail("اكتب الاسم", R.user);
+  if (!p) return fail("اكتب كلمة السر", R.pass);
+  if (signup) {
+    if (!MEMBERS.some(m => m.id === u)) return fail(`هالاسم مش من الشلة. الأسماء: ${MEMBERS.map(m => m.id).join(" / ")}`, R.user);
+    if (p.length < 4) return fail("كلمة السر لازم تكون 4 أحرف أو أرقام على الأقل", R.pass);
+    if (p !== R.pass2.value) return fail("كلمتين السر مش متل بعض", R.pass2);
   }
   S.busy = true;
   R.lgBtn.classList.add("busy");
   R.lgBtn.disabled = true;
   try {
-    await S.backend.signIn(u, p);
+    if (signup) await S.backend.signUp(u, p);
+    else await S.backend.signIn(u, p);
     R.pass.value = "";
+    R.pass2.value = "";
   } catch (err) {
     const code = err && err.code || "";
-    R.err.textContent = code.includes("too-many") ? "محاولات كتير، استني شوي وجربي مرة تانية"
-      : code.includes("network") ? "في مشكلة بالإنترنت، تأكدي من الاتصال"
-      : "اسم المستخدم أو كلمة السر غلط";
-    R.card.classList.remove("bad"); void R.card.offsetWidth; R.card.classList.add("bad");
-    R.pass.select();
+    fail(code.includes("too-many") ? "محاولات كتير، استنى شوي وجرّب مرة تانية"
+      : code.includes("network") ? "في مشكلة بالإنترنت، تأكد من الاتصال"
+      : code.includes("email-already-in-use") ? "هالاسم إلو حساب من قبل. اكبس «سجّل دخول» تحت."
+      : code.includes("weak-password") ? "كلمة السر ضعيفة كتير، جرّب وحدة أطول"
+      : code.includes("operation-not-allowed") || code.includes("admin-restricted") ? "عمل الحسابات مسكّر هلق."
+      : signup ? "ما زبط عمل الحساب، جرّب مرة تانية"
+      : "الاسم أو كلمة السر غلط");
+    if (!signup) R.pass.select();
   } finally {
     S.busy = false;
     R.lgBtn.classList.remove("busy");
@@ -937,6 +969,7 @@ function wire() {
     if (act === "lock") lock();
     else if (act === "retry") { R.views.loading.classList.remove("failed"); R.retry.classList.add("hidden"); R.fatal.textContent = ""; open(); }
     else if (act === "eye") togglePassword();
+    else if (act === "mode") { setMode(S.mode === "signup" ? "login" : "signup"); if (!coarse) R.user.focus(); }
     else if (act === "menu") openMenu(a);
     else if (act === "send") sendText();
     else if (act === "emoji") toggleEmoji();
@@ -1081,6 +1114,7 @@ async function firebaseBackend() {
       return U.onAuthStateChanged(auth, u => { me = u ? { id: u.email.split("@")[0], uid: u.uid } : null; cb(me); });
     },
     signIn: (id, pin) => U.signInWithEmailAndPassword(auth, `${id}@${CFG.loginDomain || "chat.local"}`, pin + (CFG.passwordSuffix || "")),
+    signUp: (id, pin) => U.createUserWithEmailAndPassword(auth, `${id}@${CFG.loginDomain || "chat.local"}`, pin + (CFG.passwordSuffix || "")),
     signOut: () => U.signOut(auth),
     watchMessages(limit, cb, err) {
       const q = F.query(F.collection(db, "messages"), F.orderBy("createdAt"), F.limitToLast(limit));
@@ -1142,6 +1176,7 @@ function demoBackend() {
   let msgs = [], seq = 0;
   const pres = {};
   const msgCbs = new Set(), presCbs = new Set();
+  const accounts = new Map();
   const emit = () => { const snap = msgs.slice(); msgCbs.forEach(f => f(snap)); };
   const emitP = () => { const snap = {}; for (const k in pres) snap[k] = { ...pres[k] }; presCbs.forEach(f => f(snap)); };
   const add = m => { msgs = [...msgs, { id: "t" + (++seq), createdAt: new Date(), reactions: {}, user: me.id, ...m }]; emit(); };
@@ -1151,7 +1186,14 @@ function demoBackend() {
     onAuth(cb) { authCb = cb; setTimeout(() => cb(me), 0); return () => { }; },
     async signIn(id, password) {
       await sleep(400);
-      if (!MEMBERS.some(m => m.id === id) || !password) throw { code: "auth/invalid-credential" };
+      if (!accounts.has(id) || accounts.get(id) !== password) throw { code: "auth/invalid-credential" };
+      me = { id, uid: "local-" + id };
+      authCb(me);
+    },
+    async signUp(id, password) {
+      await sleep(400);
+      if (accounts.has(id)) throw { code: "auth/email-already-in-use" };
+      accounts.set(id, password);
       me = { id, uid: "local-" + id };
       authCb(me);
     },

@@ -112,6 +112,9 @@ html.asu-open, html.asu-open body { overflow: hidden !important; }
 .lg-btn:hover { filter: brightness(1.08); }
 .lg-btn:active { transform: scale(.98); }
 .lg-btn:disabled { opacity: .8; cursor: progress; }
+.lg-switch { margin-top: 18px; color: var(--muted); font-size: 14.5px; direction: rtl; padding: 6px 10px; border-radius: 10px; }
+.lg-switch b { color: #f0abfc; font-weight: 800; }
+.lg-switch:hover b { text-decoration: underline; }
 .lg-spin { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; animation: asuSpin .7s linear infinite; }
 .lg-btn.busy .lg-spin { display: block; }
 .asu-loading .fatal { display: flex; flex-direction: column; align-items: center; gap: 6px; direction: rtl; line-height: 1.7; }
