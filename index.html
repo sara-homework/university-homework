@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دونات الصباح | دونات طازة كل يوم</title>
+<meta name="description" content="دونات طازة بتنعمل كل صبح بإيدينا. كلاسيك، محشي، ونكهات مميزة، مع توصيل سريع.">
+<meta name="theme-color" content="#fff8f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍩%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/main.css">
+</head>
+<body>
+
+<div class="promo"><div class="container">🎉 توصيل مجاني لكل الطلبات فوق <b data-free></b> · دفعة طازة كل يوم من الساعة ٧ الصبح</div></div>
+
+<header class="hdr" id="top">
+  <div class="container hdr-in">
+    <a href="#top" class="brand" aria-label="الرئيسية">
+      <span class="brand-mark" data-photo="mark"></span>
+      <span class="brand-txt"><b data-shop>دونات الصباح</b><small>FRESH DONUTS · DAILY</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="روابط">
+      <a href="#menu">القائمة</a>
+      <a href="#boxes">العلب</a>
+      <a href="#gallery">من مطبخنا</a>
+      <a href="#story">قصتنا</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="السلة">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="القائمة" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-in">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">🍩 مخبوزة اليوم الصبح</span>
+        <h1>دونات طازة<br><span class="hl">بتدوب بتمّك</span></h1>
+        <p>عجينة خفيفة متل الغيمة، منزيّنها بإيدينا بأطيب الشوكولا والكريمة والحشوات. كل يوم دفعة جديدة، وما منبيع شي من مبارح.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn btn-primary">اطلب هلق
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+          <a href="#boxes" class="btn btn-ghost">شوف العلب</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>+11</b><span>نكهة</span></li>
+          <li><b>45</b><span>دقيقة توصيل</span></li>
+          <li><b>100%</b><span>طازة يومياً</span></li>
+        </ul>
+      </div>
+      <div class="hero-art reveal">
+        <div class="hero-shape"></div>
+        <div class="hero-photo" data-photo="hero"></div>
+        <div class="hero-card c1"><span class="hc-img" data-photo="heroSmall1"></span><div><small>نكهة الأسبوع</small><b>بلوبيري ورشّات</b></div></div>
+        <div class="hero-card c2"><span class="hc-img" data-photo="heroSmall2"></span><div><small>الأكثر طلباً</small><b>دبل شوكولا</b></div></div>
+        <div class="hero-stamp"><span>🍩</span><b>طازة</b><small>كل يوم</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- Menu -->
+  <section id="menu" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">القائمة</span>
+        <h2>اختار نكهتك المفضلة</h2>
+        <p>من الكلاسيك اللي بتحبه، للمحشي اللي بيفاجئك، للنكهات المميزة اللي ما رح تلاقيها بمكان تاني.</p>
+      </div>
+      <div class="chips" id="chips" role="tablist"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- Boxes -->
+  <section id="boxes" class="section alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">العلب</span>
+        <h2>علب مشكّلة لكل مناسبة</h2>
+        <p>منختارلك أطيب تشكيلة من نكهات اليوم، بعلبة حلوة جاهزة للهدية أو للسهرة.</p>
+      </div>
+      <div class="boxes" id="boxGrid"></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">من مطبخنا</span>
+        <h2>طازة من الفرن لإيدك</h2>
+        <p>لقطات من شغلنا اليومي. كل حبة بتطلع من عنا بتكون مزيّنة بالإيد.</p>
+      </div>
+      <div class="gallery">
+        <figure class="g big reveal" data-photo="g1"></figure>
+        <figure class="g reveal" data-photo="g2"></figure>
+        <figure class="g reveal" data-photo="g3"></figure>
+        <figure class="g big reveal" data-photo="g4"></figure>
+        <figure class="g reveal" data-photo="g5"></figure>
+        <figure class="g reveal" data-photo="g6"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section id="how" class="section alt">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">كيف نشتغل</span>
+        <h2>من الفرن لباب بيتك</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="step-ic">🥣</div><span class="step-n">01</span><h3>منعجن كل صبح</h3><p>منبلّش الساعة ٥ الصبح بعجينة طازة، ومنخليها ترتاح لتصير خفيفة وهشّة.</p></div>
+        <div class="step reveal"><div class="step-ic">🎨</div><span class="step-n">02</span><h3>منزيّن بإيدينا</h3><p>كل حبة بتتزيّن لحالها بشوكولا حقيقية وكريمات منحضّرها بالمطبخ.</p></div>
+        <div class="step reveal"><div class="step-ic">🛵</div><span class="step-n">03</span><h3>منوصّل سخنة</h3><p>بعلب محكمة بتحافظ على الطعمة، وبتوصلك خلال ٤٥ دقيقة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" class="section">
+    <div class="container story">
+      <div class="story-art reveal">
+        <div class="story-photo p1" data-photo="story1"></div>
+        <div class="story-photo p2" data-photo="story2"></div>
+        <div class="story-badge"><b>2019</b><span>من وقتها<br>عم نخبز كل يوم</span></div>
+      </div>
+      <div class="story-copy reveal">
+        <span class="eyebrow">قصتنا</span>
+        <h2>بلّشنا بمطبخ صغير وحلم كبير</h2>
+        <p>كل شي بلّش بوصفة عيلة ورائحة دونات بتعبّي البيت كل جمعة الصبح. هلق صرنا نخبز مئات الحبات كل يوم، بس الوصفة لسا هي هي، وكل حبة لسا بتنعمل بنفس الحب.</p>
+        <ul class="values">
+          <li><span>🌾</span><div><b>مكونات طبيعية</b><small>طحين فاخر، زبدة حقيقية، وبدون مواد حافظة.</small></div></li>
+          <li><span>🍫</span><div><b>شوكولا حقيقية</b><small>منستعمل شوكولا كاكاو عالي الجودة بس.</small></div></li>
+          <li><span>♻️</span><div><b>ولا حبة بتنرمى</b><small>اللي بيضل آخر النهار منوزّعه على الجمعيات.</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section alt">
+    <div class="container narrow">
+      <div class="sec-head reveal">
+        <span class="eyebrow">أسئلة</span>
+        <h2>أسئلة بتنسأل كتير</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>قديش بيضل الدونات طازة؟</summary><p>أطيب شي بنفس اليوم. إذا بدك تخليه لبكرا، حطه بعلبة مسكّرة برا البراد وسخّنه ٨ ثواني بالمايكرويف.</p></details>
+        <details class="reveal"><summary>بتعملوا طلبات خاصة للمناسبات؟</summary><p>أكيد! منعمل علب بألوان وتزيين خاص لأعياد الميلاد والحفلات. بس احكينا قبل بيومين على الأقل.</p></details>
+        <details class="reveal"><summary>في خيارات بدون مكسرات؟</summary><p>في، بس كل شي بينعمل بنفس المطبخ، فما منقدر نضمن إنو ما في أثر مكسرات.</p></details>
+        <details class="reveal"><summary>كيف بدفع؟</summary><p>كاش أو بطاقة عند الاستلام، بالمحل أو مع عامل التوصيل.</p></details>
+        <details class="reveal"><summary>شو ساعات الدوام؟</summary><p>كل يوم من الساعة ٧ الصبح لـ ١١ بالليل، والجمعة من الساعة ٢ الضهر.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-in reveal">
+        <div class="cta-photo" data-photo="cta"></div>
+        <div class="cta-copy"><h2>جاهز لعلبة دونات؟</h2><p>اطلب هلق وخلّي يومك أحلى.</p></div>
+        <a href="#menu" class="btn btn-light">ابدأ الطلب</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="container ftr-in">
+    <div class="ftr-brand">
+      <a href="#top" class="brand"><span class="brand-mark" data-photo="mark2"></span><span class="brand-txt"><b data-shop>دونات الصباح</b><small>FRESH DONUTS · DAILY</small></span></a>
+      <p>دونات طازة بتنعمل كل صبح بإيدينا، بحب.</p>
+    </div>
+    <div><h4>الدوام</h4><ul><li>السبت – الخميس: ٧ص – ١١م</li><li>الجمعة: ٢ظ – ١١م</li></ul></div>
+    <div><h4>روابط</h4><ul><li><a href="#menu">القائمة</a></li><li><a href="#boxes">العلب</a></li><li><a href="#faq">أسئلة</a></li></ul></div>
+  </div>
+  <div class="container ftr-bottom"><span>© <span id="year"></span> <span data-shop>دونات الصباح</span>. كل الحقوق محفوظة.</span><span class="credit">الصور من <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span></div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="السلة">
+  <div class="drawer-head">
+    <h3>سلّتك <span class="pill" id="drawerCount">0</span></h3>
+    <button class="icon-btn" id="closeDrawer" aria-label="سكّر"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="free-bar"><div class="free-text" id="freeText"></div><div class="bar"><i id="freeFill"></i></div></div>
+    <div id="lines" class="lines"></div>
+    <form id="checkout" class="checkout" novalidate autocomplete="off">
+      <h4>معلومات التوصيل</h4>
+      <label class="field"><span>الاسم</span><input name="name" placeholder="اسمك الكامل"></label>
+      <label class="field"><span>رقم الموبايل</span><input name="phone" id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="07X XXX XXXX"></label>
+      <label class="field"><span>العنوان</span><input name="address" placeholder="المنطقة، الشارع، رقم البناية"></label>
+      <div class="field"><span>وقت التوصيل</span>
+        <div class="seg"><label><input type="radio" name="when" value="now" checked><i>⚡ بأسرع وقت</i></label><label><input type="radio" name="when" value="later"><i>🕒 بوقت لاحق</i></label></div>
+      </div>
+      <div class="field"><span>طريقة الدفع</span>
+        <div class="seg"><label><input type="radio" name="pay" value="cash" checked><i>💵 كاش</i></label><label><input type="radio" name="pay" value="card"><i>💳 بطاقة عند الاستلام</i></label></div>
+      </div>
+      <label class="field"><span>ملاحظات <small>(اختياري)</small></span><textarea name="notes" rows="2" placeholder="مثلاً: بدون سكر بودرة"></textarea></label>
+    </form>
+  </div>
+  <div class="drawer-foot">
+    <div class="sum"><span>المجموع</span><b id="subtotal"></b></div>
+    <div class="sum"><span>التوصيل</span><b id="delivery"></b></div>
+    <div class="sum total"><span>الإجمالي</span><b id="total"></b></div>
+    <button class="btn btn-primary btn-block" form="checkout" type="submit" id="placeOrder">تأكيد الطلب</button>
+  </div>
+</aside>
+
+<!-- Product quick view -->
+<dialog class="modal" id="pModal">
+  <button class="icon-btn modal-x" data-close aria-label="سكّر"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="pm">
+    <div class="pm-photo" id="pmArt"></div>
+    <div class="pm-body">
+      <span class="eyebrow" id="pmCat"></span>
+      <h3 id="pmName"></h3>
+      <div class="price" id="pmPrice"></div>
+      <p id="pmLong"></p>
+      <div class="pm-tags" id="pmTags"></div>
+      <div class="pm-buy">
+        <div class="stepper big"><button type="button" id="pmMinus" aria-label="أقل">−</button><b id="pmQty">1</b><button type="button" id="pmPlus" aria-label="أكتر">+</button></div>
+        <button class="btn btn-primary" id="pmAdd"></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Info -->
+<dialog class="modal small" id="infoModal">
+  <div class="info">
+    <div class="info-ic">🙏</div>
+    <h3>الطلب أونلاين متوقف مؤقتاً</h3>
+    <p>عم نحدّث نظام الطلبات. لهلق فيك تزورنا بالمحل وتاخد طلبك طازة، وما انحفظت أي معلومات من اللي كتبتها.</p>
+    <button class="btn btn-primary" data-close>تمام</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script type="module" src="assets/store.js"></script>
+</body>
+</html>
